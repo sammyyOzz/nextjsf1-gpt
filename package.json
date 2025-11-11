@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "seed": "ts-node ./scripts/load-db.ts",
     "lint": "eslint"
   },
   "dependencies": {
@@ -14,8 +15,10 @@
     "langchain": "^0.1.36",
     "next": "16.0.1",
     "openai": "^6.8.1",
+    "puppeteer": "^24.29.1",
     "react": "19.2.0",
-    "react-dom": "19.2.0"
+    "react-dom": "19.2.0",
+    "ts-node": "^10.9.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
