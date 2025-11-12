@@ -16,6 +16,7 @@ const {
 
 const openai = new OpenAI({ apiKey: OPEN_AI_KEY });
 
+// Todo: add more links for scraping so there is more data to query
 const f1Data = [
   "https://en.wikipedia.org/wiki/Formula_One",
   "https://www.formula1.com/",

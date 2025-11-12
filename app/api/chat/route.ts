@@ -1,4 +1,3 @@
-// app/api/chat/route.ts
 import { NextResponse } from "next/server";
 import OpenAI from "openai";
 import { DataAPIClient } from "@datastax/astra-db-ts";
@@ -35,21 +34,24 @@ export async function POST(req: Request) {
 
     const context = results.map((doc: any) => doc.text).join("\n\n---\n\n");
 
-    // 3️⃣ Use retrieved context in ChatGPT with streaming
-    const prompt = `
-      You are a helpful assistant who answers questions about Formula 1.
-      Use the following context from trusted Formula 1 sources to answer accurately.
-      If the answer isn't in the context, say you don't know.
+    // 3️⃣ Build the conversation with context
+    const systemMessage = {
+      role: "system" as const,
+      content: `You are a helpful assistant who answers questions about Formula 1.
+        Use the following context from trusted Formula 1 sources to answer accurately.
+        If the answer isn't in the context, say you don't know.
 
-      Context:
-      ${context}
+        Context:
+        ${context}
+      `,
+    };
 
-      Question: ${userMessage}
-    `;
+    // Combine system message with conversation history
+    const conversationMessages = [systemMessage, ...messages];
 
     const stream = await openai.chat.completions.create({
       model: "gpt-4o-mini",
-      messages: [{ role: "user", content: prompt }],
+      messages: conversationMessages,
       stream: true,
     });
 
